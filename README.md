@@ -3,36 +3,25 @@ intermittent-tracker
 
 **To develop locally:**
 
+Install uv: https://docs.astral.sh/uv/getting-started/installation/.
+
 Linux:
 ```sh
-$ python3 -m venv .venv
-$ . .venv/bin/activate
-(.venv) $ pip install -e . -r requirements.txt
-(.venv) $ cp config.json.example config.json
-(.venv) $ FLASK_DEBUG=1 python3 -m intermittent_tracker.flask_server
+$ cp config.json.example config.json
+$ FLASK_DEBUG=1 uv run -m intermittent_tracker.flask_server
 ```
 Windows (make sure you are in the correct directory):
 ```sh
-python -m venv .venv
-.venv\Scripts\activate
-(.venv) pip install -e . -r requirements.txt
-(.venv) copy config.json.example config.json
-(.venv) set FLASK_DEBUG=1 python -m intermittent_tracker.flask_server
+copy config.json.example config.json
+set FLASK_DEBUG=1 uv run -m intermittent_tracker.flask_server
 ```
 
 
 **To run tests:**
 
-Linux:
 ```sh
-(.venv) $ python3 -m intermittent_tracker.tests
+uv run -m intermittent_tracker.tests
 ```
-Windows:
-```sh
-(.venv) python -m intermittent_tracker.tests
-```
-
-
 
 **To generate a `dashboard_secret` for config.json:**
 
@@ -45,66 +34,11 @@ Windows:
 python -c "import secrets; print(secrets.token_urlsafe())"
 ```
 
-**To update the pinned dependencies in the lockfile:**
-
-Linux:
-```sh
-(.venv) $ pip freeze --exclude-editable > requirements.txt
-```
-Windows:
-```sh
-(.venv) pip freeze --exclude-editable > requirements.txt
-
-```
-
 ## Compatibility
 
 * Python 3.7+
 * SQLite 3.22.0+
     * Ubuntu 18.04 LTS has libsqlite3-0 = 3.22.0
-
-## Troubleshooting
-
-### ModuleNotFoundError: No module named 'setuptools_rust'
-
-This means your pip is too old. Upgrade your system pip…
-
-Linux:
-```sh
-(.venv) $ deactivate
-$ rm -R .venv
-$ pip3 install -U pip
-```
-Windows:
-```sh
-(.venv) deactivate
-rmdir /s .venv
-pip install -U pip
-```
-…or try virtualenv instead of venv.
-
-Linux:
-```sh
-(.venv) $ pip --version
-pip 9.0.1 from /path/to/intermittent-tracker/.venv/lib/python3.7/site-packages (python 3.7)
-
-(.venv) $ deactivate
-$ rm -R .venv
-$ virtualenv -p python3.7 .venv
-$ . .venv/bin/activate
-(.venv) $ pip --version
-pip 23.0 from /path/to/intermittent-tracker/.venv/lib/python3.7/site-packages/pip (python 3.7)
-```
-Windows:
-```sh
-(.venv) pip --version
-
-(.venv) deactivate
-rmdir /s .venv
-virtualenv -p python3.7 .venv
-.venv\Scripts\activate
-(.venv) pip --version
-```
 
 ## SQLite guidelines
 Below are some recommendations to ensure compatibility:
