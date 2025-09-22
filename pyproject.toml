@@ -1,0 +1,32 @@
+[project]
+name = "intermittent_tracker"
+version = "0.1.0"
+description = "A service that tracks intermittents on the servo/servo repo"
+readme = "README.md"
+requires-python = ">=3.7"
+authors = [
+    { name = "The Servo Project Developers" }
+]
+dependencies = [
+    "legacy-cgi; python_version >= '3.13'",
+    "github3.py",
+    "flask",
+    "Flask-HTTPAuth"
+]
+
+[project.urls]
+Homepage = "https://github.com/servo/intermittent-tracker"
+
+[project.scripts]
+intermittent_tracker = "intermittent_tracker.flask_server:main"
+
+[tool.setuptools]
+zip-safe = false
+
+[tool.setuptools.package-data]
+intermittent_tracker = [
+    "schema/*",
+    "static/*",
+    "templates/*",
+    "tests.json"
+]
