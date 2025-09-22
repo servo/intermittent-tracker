@@ -3,7 +3,7 @@ intermittent-tracker
 
 **To develop locally:**
 
-Install uv: https://docs.astral.sh/uv/getting-started/installation/.
+Install uv: <https://docs.astral.sh/uv/getting-started/installation/>.
 
 Linux:
 ```sh
